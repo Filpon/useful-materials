@@ -1,0 +1,6 @@
+The names of software architecture planning sessions can be called quite differently.
+Common formats are:
+- Session with the product customer/owner. Discussion and top-level description of functional units without specifying technical details. Information about business requirements and expectations can be provided to help the development team understand the functions and characteristics to implement.
+- Cooperative System Design Implementation. Discussion and drawing of the architectural scheme of the project together with the technical team at the session.
+- System Design Presentation. Presentation of the pre-prepared architectural scheme of the project. It can be described at different levels of abstraction. It allows user to send information about the architectural decisions made and their consequences at high levels of the system, which contributes better understanding and harmonization.
+- Architecture Decision Record (ADR) Presentation. Presentation of a pre-prepared document describing the technical implementation of a separate system component. Allows user to send information about the adopted architectural decisions and their consequences at the level of scripts, modules and components.

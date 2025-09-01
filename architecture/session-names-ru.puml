@@ -1,0 +1,24 @@
+@startuml session-names-ru
+ 
+top to bottom direction
+
+collections "Планирование архитектуры\nпрограммного обеспечения" as sessionTypesTitle
+
+note right of sessionTypesTitle: Названия встреч по планированию архитектуры \n программного обеспечения могут обозначаться по-разному, \n хотя обычно имеют похожий смысл
+
+usecase "Встреча с клиентом/владельцем продукта" as caseClient
+usecase "Cовместное проектирование System Design" as caseWriteSystemDesign
+usecase "Презентация System Design" as casePresentateSystemDesign
+usecase "Презентация Architecture Decision Record (ADR)" as casePresentateArchitectureRecord
+
+note left of caseClient: Обсуждение и верхнеуровневое описание функциональных блоков без уточнения технических деталей.\nМожет быть предоставлена информация о бизнес-требованиях и ожиданиях,\n что поможет команде разработке понять необходимые для реализации функции и характеристики.
+note left of caseWriteSystemDesign: Обсуждение и отрисовка архитектурной схемы\nпроекта вместе с технической командой на встрече.
+note right of casePresentateSystemDesign: Представление заранее подготовленной архитектурной схемы проекта.\n Может описываться на различных уровнях абстракций. Позволяет донести информацию о принятых\n архитектурных решениях и их последствиях на высоких уровнях системы, что способствует лучшему пониманию и согласованию.
+note right of casePresentateArchitectureRecord: Презентация заранее подготовленного документа с описанием технической\n реализации отдельного компонента системы. Позволяет донести информацию о принятых\n архитектурных решениях и их последствиях на уровне скриптов, модулей и компонентов.
+
+sessionTypesTitle -u-> caseClient
+sessionTypesTitle -l-> caseWriteSystemDesign
+sessionTypesTitle -r-> casePresentateSystemDesign
+sessionTypesTitle -d-> casePresentateArchitectureRecord
+
+@enduml
