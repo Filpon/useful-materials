@@ -1,0 +1,477 @@
+@startuml it-metrics-high-en
+package "Macroeconomic metrics" as Macro {
+  class ARR {
+    +AbbreviationMeaning: Annual Recurring Revenue
+    +Description: Annual regular revenue of company from subscriptions
+    +Purpose: Understanding annual users contribution
+    +Formula: ARR = 12 x Σi monthly_subscription_i
+    +FormulaDetails: monthly_subscription_i - i-month revenue
+    +ImplementationPriority: High
+    +CollectionFrequency: Monthly
+    +Owner role: Finance / CFO
+  }
+  class Revenue {
+    +Description: Total company revenue for the period (all sources)
+    +Purpose: Measures business scale and base value for profit calculations
+    +Formula: Revenue = monthly_recurring_revenue + one_time_sales + other_revenue
+    +FormulaDetails: monthly_recurring_revenue — recurring revenue for month;
+    one_time_sales — one‑off sales;
+    other_revenue — other receipts
+    +ImplementationPriority: High
+    +CollectionFrequency: Monthly
+    +DataSources: Accounting, billing, sales reports
+    +CalculationMethod: Aggregate revenue streams accounting for refunds and discounts
+    +ConfidenceInterval: ±2–3%
+    +Owner role: Finance / CFO
+    +Notes: Split by channel and cohorts for analysis
+  }
+  class COGS {
+    +AbbreviationMeaning: COGS - Cost Of Goods Sold
+    +Description: Direct costs related to producing and delivering the product/service
+    +Purpose: Determine cost of sale to calculate gross profit and margin
+    +Formula: COGS = direct_product_costs + hosting + third_party_services + support_costs + payment_fees
+    +Formula details: direct_product_costs — production/licensing costs;
+    hosting — infrastructure costs;
+    third_party_services — paid APIs/services;
+    support_costs — customer support costs;
+    payment_fees — payment provider fees
+    +ImplementationPriority: High
+    +CollectionFrequency: Monthly
+    +DataSources: Accounting, payment reports, billing systems, vendor contracts
+    +CalculationMethod: Sum direct costs by category; allocate to products/cohorts if needed
+    +ConfidenceInterval: ±3–5%
+    +ConfidenceIntervalDetails: depends on allocation and indirect cost accounting
+    +Owner role: Finance / Ops
+    +Notes: Exclude marketing and general admin expenses; allocation rules across teams.
+    For SaaS, COGS includes hosting, third‑party services, support
+  }
+  class OPEX {
+    +Abbreviation meaning: OPEX - Operating Expenses
+    +Description: Operating expenses (marketing, salaries, rent, admin) are not included  
+    +Purpose: Assess recurring and periodic costs to manage profitability
+    +Formula: OPEX = Salaries + Marketing + Rent + Utilities + Admin + R&D + Other_operating_expenses
+    +FormulaDetails: Salaries — payroll;
+    Marketing — acquisition/activation spend;
+    Rent — office rent;
+    Utilities — utilities; 
+    Admin — administrative expenses;
+    R&D — Research & Development;
+    Other_operating_expenses - Other operating expenses;
+    +ImplementationPriority: High
+    +CollectionFrequency: Monthly
+    +DataSources: Accounting, payroll, marketing spend reports, procurement
+    +CalculationMethod: Sum expense items and allocate across products/divisions
+    +ConfidenceInterval: ±3–10%
+    +Owner role: Finance / COO
+    +Notes: Separate fixed and variable operating expenses; account for allocation by product and region
+  }
+  class Costs {
+    +Description: Total company expenses for the period
+    +Purpose: Evaluate cost side to calculate margin and profit
+    +Formula: Costs = COGS + OPEX + OtherExpenses
+    +FormulaDetails: COGS — direct cost of goods; 
+    OPEX — operating expenses;
+    OtherExpenses — taxes, interest, other
+    +ImplementationPriority: High
+    +CollectionFrequency: Monthly
+    +DataSources: Accounting, ERP, payroll, vendor invoices
+    +CalculationMethod: Consolidated accounting of expenses by category; allocate capital expenditures per rules
+    +ConfidenceInterval: ±3–10%
+    +Owner role: Finance / CFO
+    +Notes: Separate capital and operating expenses; show by function/team
+  }
+  class LTV {
+    +AbbreviationMeaning: (Customer) Lifetime Value
+    +Description: Expecting total client profit
+    +Purpose: Understanding monthly users contribution
+    +Formula: LTV = ARPU × avg_customer_lifetime_months = (total_period_revenue / n_act_users) × avg_customer_lifetime_months
+    LTV_margin = ARPU × margin_monthly × avg_customer_lifetime_months = (total_period_revenue / n_act_users) × margin_monthly × avg_customer_lifetime_months
+    +FormulaDetails: ARPU - Average Revenue Per User;
+    margin_monthly - total percentage profit of revenue;
+    avg_customer_lifetime_months - average customer product lifetime;
+    total_period_revenue — total revenue for the period;
+    n_act_users — number of active users in the period
+    +ImplementationPriority: High
+    +CollectionFrequency: Quarterly
+    +Owner role:  PMM / Finance
+  }
+  class CAC {
+    +AbbreviationMeaning: Customer Acquisition Cost - Cost to Acquire a Customer
+    +Description: Cost of acquiring a customer
+    +Purpose: Evaluate marketing and sales efficiency
+    +Formula: CAC = Σ(marketing + sales) / new_customers
+    +FormulaDetails: marketing + sales — total acquisition spend;
+    new_customers — number of new customers in the period
+    +ImplementationPriority: High
+    +CollectionFrequency: Monthly
+    +DataSources: Marketing platforms, CRM, payroll
+    +CalculationMethod: Include direct and partially indirect costs; allocate by channel
+    +ConfidenceInterval: ±10–20%
+    +ConfidenceIntervalDetails: depends on attribution
+    +Owner role: Marketing / CMO
+    +Notes: Use a consistent attribution model (e.g., last‑touch, multi‑touch)
+  }
+  class LTV_CAC {
+    +AbbreviationMeaning: LTV : CAC - Ratio of lifetime value to acquisition cost
+    +Description: Ratio of LTV to CAC
+    +Purpose: Assess profitability of customer acquisition
+    +Formula: LTV_CAC = LTV / CAC
+    +FormulaDetails: LTV — customer lifetime value;
+    CAC — cost to acquire a customer
+    +ImplementationPriority: High
+    +CollectionFrequency: Quarterly
+    +DataSources: LTV, CAC calculations
+    +ConfidenceInterval: Depends on LTV and CAC errors
+    +CalculationMethod: Compare by cohorts and channels
+    +Owner role: Finance / Growth
+    +Notes: LTV_CAC usually ≥3 for effective bussiness growth
+  }
+}
+
+package "Product metrics" as Product {
+  class DAU {
+    +AbbreviationMeaning: DAU - Daily active users
+    +Description: Unique active users per day
+    +Purpose: Assess daily engagement and product health
+    +Formula: DAU = unique_users_per_day
+    +Formula details: unique_users_per_day — number of unique users who carried out target actions during day
+    +ImplementationPriority: High
+    +CollectionFrequency: Daily
+    +ConfidenceInterval: ±1–3%
+    +ConfidenceIntervalDetails: depends on user identification and data deduplication
+    +Owner role: ProdM / Product Analytics
+  }
+  class MAU {
+    +AbbreviationMeaning: MAU - Monthly active users
+    +Description: Unique active users per month
+    +Purpose: Assess audience scale and growth over a monthly period
+    +Formula: MAU = unique_users_per_month
+    +Formula details: unique_users_per_month — number of unique users who performed target actions during month
+    +ImplementationPriority: High
+    +CollectionFrequency: Monthly
+    +ConfidenceInterval: ±1–4%
+    +ConfidenceIntervalDetails: depends on attribution and counting methods
+    +Owner role: ProdM / Product Analytics
+  }
+  class DAU_MAU {
+    +AbbreviationMeaning: DAU - Daily active users;
+    MAU - Monthly active users
+    +Description: Retention/engagement ratio
+    +Purpose: Quick metric of daily engagement relative to the monthly base
+    +Formula: DAU_MAU = DAU / MAU
+    +Formula details: DAU — average/current daily active;
+    MAU — monthly active
+    +ImplementationPriority: High
+    +CollectionFrequency: Weekly / Monthly
+    +ConfidenceInterval: ±2–5%
+    +ConfidenceIntervalDetails: fluctuations depend on seasonality and activity definition
+    +Owner role: ProdM / Growth
+  }
+  class Churn {
+    +Description: Customer/subscription churn, %
+    +Purpose: Measure rate of user/subscriber loss and revenue stability
+    +Formula: Churn% = (lost_clients / clients_at_start) × 100%
+    +Formula details: lost_clients — number of customers lost during period;
+    clients_at_start — number of clients at period start
+    +ImplementationPriority: High
+    +CollectionFrequency: Monthly
+    +ConfidenceInterval: ±1–3%
+    +ConfidenceIntervalDetails: depends on handling pauses and recalculations
+    +Owner role: Customer Success / PMM
+  }
+  class Retention {
+    +Description: Customer retention, % — inverse metric to Churn
+    +Purpose: Measure share of customers remaining in the service during a period; key for revenue and LTV forecasting
+    +Formula: Retention = 1 − Churn = 100% - Churn%
+    ' alternatively: Retention% = (retained_clients / clients_at_start) × 100%
+    +Formula details: retained_clients — number of customers remaining at period end;
+    clients_at_start — number of clients at period start;
+    Churn — churn for the same period
+    +ImplementationPriority: High
+    +CollectionFrequency: Monthly
+    +ConfidenceInterval: ±1–3%
+    +ConfidenceIntervalDetails: depends on definition of retained customer and handling of pauses
+    +Owner role: Customer Success / PMM
+  }
+  class ARPU {
+    +AbbreviationMeaning: ARPU - Average Revenue Per User
+    +Description: Average revenue the company receives from one active user over the selected period
+    +Purpose: Evaluate monetization trends and compare channels/segments
+    +Formula: ARPU = total_period_revenue / n_act_users
+    +Formula details: total_period_revenue — total revenue for the period;
+    n_act_users — number of active users in the period
+    +ImplementationPriority: High
+    +CollectionFrequency: Monthly / Weekly / Daily
+    +ConfidenceInterval: ±2–6%
+    +ConfidenceIntervalDetails: influence of refunds, discounts and aggregation errors
+    +Owner role: Finance / CFO
+  }
+  class ARPPU {
+    +AbbreviationMeaning: ARPPU - Average Revenue Per Paying User
+    +Description: Average revenue received from one paying user during the period
+    +Purpose: Evaluate monetization effectiveness among paying users and segment paying base
+    +Formula: ARPPU = total_period_revenue_from_payers / n_paying_users
+    +Formula details: total_period_revenue_from_payers — revenue from paying users for the period;
+    n_paying_users — number of paying users
+    +ImplementationPriority: High
+    +CollectionFrequency: Monthly
+    +ConfidenceInterval: ±3–5%
+    +ConfidenceIntervalDetails: depends on correct definition of paying user and timing lags
+    +Owner role: Finance / Revenue Ops
+  }
+  class ConversionRate {
+    +Description: Conversion between funnel steps, %
+    +Purpose: Evaluate efficiency of funnel stages and find optimization points
+    +Formula: Conversion = (final_step_users / initial_step_users) × 100%
+    +Formula details: final_step_users — users who reached the final step;
+    initial_step_users — users at the initial step
+    +ImplementationPriority: High
+    +CollectionFrequency: Weekly
+    +ConfidenceInterval: ±1–5%
+    +ConfidenceIntervalDetails: depends on correct step definitions and attribution
+    +Owner role: Growth / Product Analytics
+  }
+  class ErrorRate {
+    +Description: Share of errors/failures
+    +Purpose: Monitor product quality and stability
+    +Formula: ErrorRate = (errors / total_requests) × 100%
+    +Formula details: errors — number of errors/exceptions;
+    total_requests — total number of requests
+    +ImplementationPriority: High
+    +CollectionFrequency: Daily / Real-time
+    +ConfidenceInterval: ±0.1–2%
+    +ConfidenceIntervalDetails: depends on logging and filtering methods
+    +Owner role: SRE / Engineering
+  }
+  class MTTR_Product {
+    +AbbreviationMeaning: MTTR_Product - Mean Time To Recover (product)
+    +Description: Mean time to recover (product)
+    +Purpose: Evaluate response speed to incidents and effectiveness of engineering processes
+    +Formula: MTTR = Σi (recovery_time_i) / N_incidents
+    +Formula details: recovery_time_i — recovery time for incident i;
+    N_incidents — number of incidents
+    +CollectionFrequency: Per incident (real-time) / Monthly (report)
+    +ImplementationPriority: High
+    +ConfidenceInterval: ±5–10%
+    +ConfidenceIntervalDetails: depends on incident classification
+    +Owner role: SRE / Oncall Lead
+  }
+}
+
+package "Team metrics" as Team {
+  class Velocity {
+    +Description: Working hours or Story points completed per sprint (average)
+    +Purpose: Measure delivery capacity for sprint planning and forecasting
+    +Formula: Velocity = Ʃ(accepted_wh_or_sp_points_last_N_sprints) / N
+    +Formula details: accepted_wh_or_sp_points_last_N_sprints — summary accepted working hours / story points;
+    N - number of counting period sprints (usually 3–5 sprints)
+    +ImplementationPriority: High
+    +CollectionFrequency: Per-sprint
+    +ConfidenceInterval: ±5–15%
+    +ConfidenceIntervalDetails: depends on estimation command process consistency
+    +Owner role: Scrum Master / Engineering Manager
+  }
+  class Predictability {
+    +Description: Sprint commitment accuracy, %
+    +Purpose: Estimation reliability of planning and sprint forecasting
+    +Formula: Predictability = (completed_wh_or_sp / planned_wh_or_sp) × 100%
+    +Formula details: completed_wh_or_sp - number of completed working hours / story points;
+    planned_wh_or_sp - planned working hours or story points in sprint beginning
+    +ImplementationPriority: High
+    +CollectionFrequency: Per-sprint
+    +ConfidenceInterval: ±3–10%
+    +ConfidenceIntervalDetails: incidents and overestimation impact
+    +Owner role: Scrum Master
+  }
+  class LeadTime {
+    +Description: Latency of creation from task / story start to release
+    +Purpose: Measure end-to-end delivery latency from idea to production 
+    +Formula: LeadTime = AVG(release_date − creation_date)
+    +Formula details: release_date — date of release;
+    creation_date — date of creation
+    +ImplementationPriority: High
+    +CollectionFrequency: Weekly / Per-release
+    +ConfidenceInterval: ±5–10%
+    +ConfidenceIntervalDetails: depends on release frequency and agregation
+    +Owner role: ProdM
+  }
+  class WIP {
+    +AbbreviationMeaning: WIP - Work In Progress
+    +Description: Work in progress tasks count
+    +Purpose: Limit work control to improve flow and reduce cycle time
+    +Formula: WIP = COUNT(items with status in ["In Progress","Doing"])
+    +Formula details: Collecting at consistent time each day
+    +ImplementationPriority: High
+    +CollectionFrequency: Daily
+    +ConfidenceInterval: ±5–15%
+    +ConfidenceIntervalDetails: depends on status conistency in tracker
+    +Owner role: Development Team Lead / Scrum Master
+  }
+  class EscapedDefects {
+    +Description: Defects escaped to production
+    +Purpose: Track quality leakage to customers and prioritize fixes 
+    +Formula: EscapedDefects = COUNT(defects_found_in_production_in_period) 
+    +Formula details: defects_found_in_production_in_period - defects found in estimated period
+    +ImplementationPriority: High
+    +CollectionFrequency: Daily
+    +ConfidenceInterval: ±3-5%
+    +ConfidenceIntervalDetails: depends on incident reporting completeness 
+    +Owner role: QA Lead / SRE
+  }
+}
+
+package "Individual metrics" as Individual {
+  package "Developer" as Dev {
+    class Dev_QualityScore {
+      +Description: Composite code quality score (0–100)
+      +Purpose: Aggregate quality assessment across multiple signals
+      +Formula: Quality = w1*(1−norm_static_warnings) + w2*(norm_test_coverage) + w3*(1−norm_post_release_bugs)
+      +Formula details: norm_* — normalized metrics;
+      *_static_warnings - project static warnings;
+      *_test_coverage - project test coverage;
+      *_post_release_bugs - project post release bugs
+      w1..w3 — weights (sum=1)
+      +ImplementationPriority: High
+      +CollectionFrequency: Monthly
+      +ConfidenceInterval: ±5–15%
+      +ConfidenceIntervalDetails: depends on normalization and weights chosen
+      +Owner role: Engineering Manager
+    }
+  }
+  package "Business Analyst" as BA {
+    class Req_CycleTime {
+      +Description: Time from request to ready specification
+      +Purpose: Evaluate BA efficiency in preparing requirements
+      +Formula: Req_CycleTime = AVG(ready_date − request_date)
+      +Formula details: ready_date — date specification is ready;
+      request_date — request date
+      +ImplementationPriority: High
+      +CollectionFrequency: Weekly
+      +ConfidenceInterval: ±10–18%
+      +ConfidenceIntervalDetails: depends on requirement complexity
+      +Owner role: Team Lead BA
+    }
+    class AC_Coverage {
+      +AbbreviationMeaning: AC_Coverage - Acceptance Criteria Coverage
+      +Description: Share of stories with clear Acceptance Criteria, %
+      +Purpose: Improve requirement quality and reduce defects from ambiguity
+      +Formula: AC_Coverage% = (stories_with_ac / total_stories) × 100%
+      +Formula details: stories_with_ac — stories with accepted criteria;
+      total_stories — total number of stories
+      +ImplementationPriority: High
+      +CollectionFrequency: Per sprint
+      +ConfidenceInterval: ±3–10%
+      +ConfidenceIntervalDetails: depends on discipline in task documentation
+      +Owner role: BA / ProdM
+    }
+    class Rework_Rate {
+      +Description: Requirements returned for rework, %
+      +Purpose: Evaluate quality of requirements preparation and communication with development
+      +Formula: Rework = (requirements_reworked / total_requirements) × 100%
+      +Formula details: requirements_reworked — requirements number sent back for revision
+      total_requirements - all requirements number
+      +ImplementationPriority: High
+      +CollectionFrequency: Monthly
+      +ConfidenceInterval: ±5–15%
+      +ConfidenceIntervalDetails: depends on approval process
+      +Owner role: Team Lead BA
+    }
+  }
+  package "Tester / QA" as QA {
+    class Escaped_Prod_Bugs {
+      +Description: Production defects that QA could have detected
+      +Purpose: Assess gaps in testing and opportunities to improve QA processes
+      +Formula: Escaped_QA = prod_defects_rootcause_testing
+      +Formula details: prod_defects_rootcause_testing — number of production defects whose root cause is insufficient testing
+      +ImplementationPriority: High
+      +CollectionFrequency: Monthly
+      +ConfidenceIntervalDetails: ±5–20%
+      +Owner role: QA Lead
+    }
+    class Defects_Prerelease_Found {
+      +Description: Defects found pre-release
+      +Purpose: Evaluate testing effectiveness in preventing production bugs
+      +Formula: Defects_Prerelease_Found = bugs_found_pre_release + functional_inaccuracies + design_inaccuracies
+      +Formula details: bugs_found_pre_release — number of bugs found before release;
+      functional_inaccuracies — number of functional inaccuracies;
+      design_inaccuracies — number of design inaccuracies
+      +ImplementationPriority: High
+      +CollectionFrequency: Monthly
+      +CollectionFrequency: ±5–15%
+      +ConfidenceIntervalDetails: influenced by severity and priority
+      +Owner role: QA Lead
+    }
+    class DDR {
+      +AbbreviationMeaning: DDR - Defect Detection Rate
+      +Description: Defect Detection Rate, %
+      +Purpose: Evaluate share of defects found by testing before production
+      +Formula: DDR = (defects_pre_release / (defects_pre_release + defects_in_prod)) × 100%
+      +Formula details: defects_pre_release — defects found before release;
+      defects_in_prod — defects in production
+      +ImplementationPriority: High
+      +CollectionFrequency: Per release
+      +ConfidenceInterval: ±3–10%
+      +ConfidenceIntervalDetails: depends on reporting completeness
+      +Owner role: QA Lead
+    }
+    class QA_Score {
+      +Description: QA composite score
+      +Purpose: Aggregate QA effectiveness across key signals
+      +Formula: QA_Score = w1 * (norm_DDR) + w2 * (norm_automation) + w3 * (1 − norm_escaped)
+      +Formula details: norm_* — normalized metrics;
+      *_DDR - project defect detection rate;
+      *_automation - project automation;
+      *_escaped - project failed test coverage;
+      w1..w3 — weights (sum=1)
+      +ImplementationPriority: High
+      +CollectionFrequency: Monthly
+      +ConfidenceInterval: ±5–15%
+      +ConfidenceIntervalDetails: depends on component selection and normalization
+      +Owner role: QA Lead
+    }
+  }
+}
+
+' === Links and explanations ===
+ARPPU --> ARPU : «ARPPU increases ARPU»
+Churn --> LTV : «Higher churn reduces LTV»
+LTV_CAC --> LTV : «The ratio includes LTV»
+LTV_CAC --> CAC : «The ratio includes CAC»
+DAU --> DAU_MAU : «DAU is part of DAU/MAU»
+MAU --> DAU_MAU : «MAU is part of DAU/MAU»
+DAU_MAU --> Retention : «DAU/MAU measures short-term retention»
+Retention --> Churn : «Retention feeds back into churn»
+ConversionRate --> DAU : «Visitor-to-active-user conversion impacts DAU»
+ErrorRate --> DAU : «Errors reduce retention and DAU»
+ErrorRate --> Defects_Prerelease_Found : «More high error level increases increases QA defects»
+MTTR_Product --> ErrorRate : «MTTR affects long-term error exposure»
+ErrorRate --> MTTR_Product : «More high error level increases pressure on MTTR»
+Velocity --> Predictability : «Stable velocity improves predictability»
+WIP --> LeadTime : «Higher WIP increases lead time»
+Defects_Prerelease_Found --> Escaped_Prod_Bugs : «Defects found before release reduce production bugs»
+EscapedDefects --> Escaped_Prod_Bugs : «Escaped defects become production bugs»
+Predictability --> Velocity : «Predictability affects planning and speed»
+Dev_QualityScore --> Defects_Prerelease_Found : «Code quality affects the number of defects found by QA»
+
+' Symbols and abbreviations
+' CFO - Chief Finanancial Officer
+' API - Application Programming Interface
+' Ops - operations
+' ERP - Enterprice resource planning
+' COO - Chief Operating Officer
+' PMM - Product Marketing Manager
+' CMO - Chief Marketing Officer
+' ProdM - Product Manager
+' SRE - Product Manager
+' ProjM - Project Manager - менеджер проекта
+
+' Math operators and functions
+'Σ - sum
+'AVG - mean value
+'COUNT - counting values
+
+' Notes (comments)
+' Metrics are used together; individuals are not one the only one estimation criterium.
+' Normalization and moving averages are recommended for emessions resistance.
+
+@enduml
