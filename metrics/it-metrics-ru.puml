@@ -559,7 +559,7 @@ package "Индивидуальные метрики" as Individual {
     class Dev_QualityScore {
       +Описание: Показатель качества кода (0-100)
       +Для чего: Сводная оценка качества кода по нескольким сигналам
-      +Формула: Quality = w1*(1−norm_static_warnings) + w2*(norm_test_coverage) + w3*(1−norm_post_release_bugs)
+      +Формула: Quality = w1 * (1 − norm_static_warnings) + w2 * norm_test_coverage + w3 * (1 − norm_post_release_bugs)
       +Значение формулы: norm_* — нормализованные метрики;
       *_static_warnings - статические предупреждения в проекте;
       *_test_coverage - покрытие проекта тестами;

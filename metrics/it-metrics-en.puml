@@ -559,7 +559,7 @@ package "Individual metrics" as Individual {
     class Dev_QualityScore {
       +Description: Composite code quality score (0–100)
       +Purpose: Aggregate quality assessment across multiple signals
-      +Formula: Quality = w1*(1−norm_static_warnings) + w2*(norm_test_coverage) + w3*(1−norm_post_release_bugs)
+      +Formula: Quality = w1 * (1 − norm_static_warnings) + w2 * norm_test_coverage + w3 * (1 − norm_post_release_bugs)
       +Formula details: norm_* — normalized metrics;
       *_static_warnings - project static warnings;
       *_test_coverage - project test coverage;
