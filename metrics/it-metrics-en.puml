@@ -756,7 +756,7 @@ package "Individual metrics" as Individual {
     class QA_Score {
       +Description: QA composite score
       +Purpose: Aggregate QA effectiveness across key signals
-      +Formula: QA_Score = w1 * (norm_DDR) + w2 * (norm_automation) + w3 * (1 − norm_escaped)
+      +Formula: QA_Score = w1 * norm_DDR + w2 * norm_automation + w3 * (1 − norm_escaped)
       +Formula details: norm_* — normalized metrics;
       *_DDR - project defect detection rate;
       *_automation - project automation;

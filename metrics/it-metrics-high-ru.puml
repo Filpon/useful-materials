@@ -417,7 +417,7 @@ package "Индивидуальные метрики" as Individual {
     class QA_Score {
       +Описание: Скоринг для QA
       +Для чего: Сводная оценка эффективности QA по ключевым сигналам
-      +Формула: QA_Score = w1 * (norm_DDR) + w2 * (norm_automation) + w3 * (1−norm_escaped)
+      +Формула: QA_Score = w1 * norm_DDR + w2 * norm_automation + w3 * (1 − norm_escaped)
       +Значение формулы: norm_* — нормализованные метрики;
       *_DDR - скорость обнаружения дефектов в проекте;
       *_automation - покрытие проекта автотестами;
