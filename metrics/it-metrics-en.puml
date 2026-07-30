@@ -103,7 +103,7 @@ package "Macroeconomic metrics" as Macro {
     n_act_users — number of active users in the period
     +ImplementationPriority: High
     +CollectionFrequency: Quarterly
-    +Project exress-estimation
+    +Project exress-estimation: indicates client development process
     +Owner role:  PMM / Finance
   }
   class CAC {
@@ -115,7 +115,7 @@ package "Macroeconomic metrics" as Macro {
     new_customers — number of new customers in the period
     +ImplementationPriority: High
     +CollectionFrequency: Monthly
-    +Project exress-estimation
+    +Project exress-estimation: indicates work of marketing and sales
     +DataSources: Marketing platforms, CRM, payroll
     +CalculationMethod: Include direct and partially indirect costs; allocate by channel
     +ConfidenceInterval: ±10–20%
@@ -229,7 +229,7 @@ package "Product metrics" as Product {
     clients_at_start — number of clients at period start
     +ImplementationPriority: High
     +CollectionFrequency: Monthly
-    +Project exress-estimation
+    +Project exress-estimation: indicates quality of services
     +ConfidenceInterval: ±1–3%
     +ConfidenceIntervalDetails: depends on handling pauses and recalculations
     +Owner role: Customer Success / PMM
@@ -257,7 +257,7 @@ package "Product metrics" as Product {
     n_act_users — number of active users in the period
     +ImplementationPriority: High
     +CollectionFrequency: Monthly / Weekly / Daily
-    +Project exress-estimation
+    +Project exress-estimation: indicates monetization level
     +ConfidenceInterval: ±2–6%
     +ConfidenceIntervalDetails: influence of refunds, discounts and aggregation errors
     +Owner role: Finance / CFO
